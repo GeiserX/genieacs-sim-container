@@ -43,7 +43,7 @@ Part of the GenieACS family: [genieacs-container](https://github.com/GeiserX/gen
 
 ## Support this project
 
-**Disclosure.** The hosting and hardware links below are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission at no extra cost to you.
+**Disclosure.** The hosting and hardware links below, and the offers on the referrals hub, are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission at no extra cost to you.
 
 - 20% off your first plan at [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) (code `ZETQINFOOMAB`): a Linux VPS, ready for Docker, to run the simulator next to a test ACS.
 - $20 of starter credit at [Railway](https://railway.com?referralCode=QfZlHJ): running the simulator image as a managed container, no server to look after.
