@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  genieacs:
+    image: drumsergio/genieacs:latest
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      GENIEACS_MONGODB_CONNECTION_URL: mongodb://mongo/genieacs
+    ports:
+      - "3000:3000"
+      - "7547:7547"
+      - "7557:7557"
+      - "7567:7567"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  genieacs-sim:
+    image: drumsergio/genieacs-sim-container:latest
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      genieacs:
+        condition: service_healthy
+    environment:
+      ACS_URL: ${ACS_URL:-http://genieacs:7547/}
+      SIM_PROCESSES: ${SIM_PROCESSES:-1}
+      SIM_WAIT: ${SIM_WAIT:-1000}
+      SIM_SERIAL: ${SIM_SERIAL:-0}
+      SIM_DATA_MODEL: ${SIM_DATA_MODEL:-tr098}
+
+volumes:
+  mongo_data:
