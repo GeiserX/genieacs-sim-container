@@ -1,0 +1,57 @@
+Parameter,Object,Writable,Value,Value type
+DeviceID.Manufacturer,false,false,GenieACS Sim,xsd:string
+DeviceID.OUI,false,false,00259E,xsd:string
+DeviceID.ProductClass,false,false,TR181-GW,xsd:string
+DeviceID.SerialNumber,false,false,000000,xsd:string
+Device,true,false,,
+Device.RootDataModelVersion,false,false,2.14,xsd:string
+Device.DeviceInfo,true,false,,
+Device.DeviceInfo.Manufacturer,false,false,GenieACS Sim,xsd:string
+Device.DeviceInfo.ManufacturerOUI,false,false,00259E,xsd:string
+Device.DeviceInfo.ModelName,false,false,TR181-GW,xsd:string
+Device.DeviceInfo.Description,false,false,Simulated TR-181 Home Gateway,xsd:string
+Device.DeviceInfo.ProductClass,false,false,TR181-GW,xsd:string
+Device.DeviceInfo.SerialNumber,false,false,000000,xsd:string
+Device.DeviceInfo.HardwareVersion,false,false,1.0,xsd:string
+Device.DeviceInfo.SoftwareVersion,false,false,1.0.0,xsd:string
+Device.DeviceInfo.SpecVersion,false,false,1.0,xsd:string
+Device.DeviceInfo.ProvisioningCode,false,true,,xsd:string
+Device.DeviceInfo.UpTime,false,false,3600,xsd:unsignedInt
+Device.ManagementServer,true,false,,
+Device.ManagementServer.EnableCWMP,false,true,true,xsd:boolean
+Device.ManagementServer.URL,false,true,http://genieacs:7547/,xsd:string
+Device.ManagementServer.Username,false,true,,xsd:string
+Device.ManagementServer.Password,false,true,,xsd:string
+Device.ManagementServer.PeriodicInformEnable,false,true,true,xsd:boolean
+Device.ManagementServer.PeriodicInformInterval,false,true,60,xsd:unsignedInt
+Device.ManagementServer.ParameterKey,false,false,,xsd:string
+Device.ManagementServer.ConnectionRequestURL,false,false,,xsd:string
+Device.ManagementServer.ConnectionRequestUsername,false,true,,xsd:string
+Device.ManagementServer.ConnectionRequestPassword,false,true,,xsd:string
+Device.Ethernet,true,false,,
+Device.Ethernet.InterfaceNumberOfEntries,false,false,1,xsd:unsignedInt
+Device.Ethernet.Interface,true,false,,
+Device.Ethernet.Interface.1,true,false,,
+Device.Ethernet.Interface.1.Enable,false,true,true,xsd:boolean
+Device.Ethernet.Interface.1.Status,false,false,Up,xsd:string
+Device.Ethernet.Interface.1.Name,false,false,eth0,xsd:string
+Device.Ethernet.Interface.1.MACAddress,false,false,00:25:9E:00:00:01,xsd:string
+Device.IP,true,false,,
+Device.IP.InterfaceNumberOfEntries,false,false,1,xsd:unsignedInt
+Device.IP.Interface,true,false,,
+Device.IP.Interface.1,true,false,,
+Device.IP.Interface.1.Enable,false,true,true,xsd:boolean
+Device.IP.Interface.1.Status,false,false,Up,xsd:string
+Device.IP.Interface.1.Name,false,false,br-lan,xsd:string
+Device.IP.Interface.1.IPv4Address,true,false,,
+Device.IP.Interface.1.IPv4Address.1,true,false,,
+Device.IP.Interface.1.IPv4Address.1.Enable,false,true,true,xsd:boolean
+Device.IP.Interface.1.IPv4Address.1.IPAddress,false,true,192.168.1.1,xsd:string
+Device.IP.Interface.1.IPv4Address.1.SubnetMask,false,true,255.255.255.0,xsd:string
+Device.WiFi,true,false,,
+Device.WiFi.SSIDNumberOfEntries,false,false,1,xsd:unsignedInt
+Device.WiFi.SSID,true,false,,
+Device.WiFi.SSID.1,true,false,,
+Device.WiFi.SSID.1.Enable,false,true,true,xsd:boolean
+Device.WiFi.SSID.1.Status,false,false,Up,xsd:string
+Device.WiFi.SSID.1.SSID,false,true,GenieACS-Sim-WiFi,xsd:string

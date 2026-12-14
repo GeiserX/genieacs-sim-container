@@ -1,0 +1,6 @@
+# Only include files required by the Dockerfile build
+*
+!models/
+!models/*.csv
+!models/*.json
+!scripts/docker-entrypoint.sh

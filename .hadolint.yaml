@@ -1,0 +1,3 @@
+# Alpine packages roll with security updates; pinning exact apk versions breaks rebuilds.
+ignored:
+  - DL3018
