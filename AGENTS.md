@@ -23,6 +23,22 @@ bd close <id>         # Complete work
 bd dolt push          # Push beads data to remote
 ```
 
+## Repo Map & Quality Gates
+
+- `Dockerfile`: multi-stage `node:26-alpine` build, pinned `zaidka/genieacs-sim`, `tini`, non-root `node` user
+- `scripts/docker-entrypoint.sh`: POSIX entrypoint with env var validation, `tr098`/`tr181` model resolution, and CLI passthrough
+- `scripts/test-image.sh`: end-to-end Docker smoke and CWMP Inform verification suite
+- `models/tr181-gateway.csv`: bundled TR-181 sample data model
+- `docker-compose.yml`: standalone MongoDB + GenieACS + `genieacs-sim` stack
+
+Run before committing changes:
+
+```bash
+shellcheck scripts/*.sh
+docker build -t genieacs-sim-container:test .
+bash scripts/test-image.sh genieacs-sim-container:test
+```
+
 ## Non-Interactive Shell Commands
 
 **ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.

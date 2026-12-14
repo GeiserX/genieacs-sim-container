@@ -11,31 +11,50 @@
   <a href="https://owndata.club/projects/genieacs/"><img src="https://owndata.club/assets/badge/member.svg" alt="Member of OwnDataClub"></a>
 </p>
 
-A Docker image of the [GenieACS simulator](https://github.com/zaidka/genieacs-sim): fake TR-069 CPE devices that connect to an ACS, so you can test a GenieACS deployment without hardware.
+A Docker image of the [GenieACS simulator](https://github.com/zaidka/genieacs-sim) for testing TR-069 and CWMP deployments without physical CPE hardware.
 
 ## Features
 
-- Runs the upstream GenieACS simulator (`genieacs-sim`) against any ACS you point it at.
-- Default target `http://genieacs:7547/`, the CWMP port of the `genieacs` service in [genieacs-container](https://github.com/GeiserX/genieacs-container).
-- Simulates one device by default, or as many as you ask for with `-p`.
-- Multi-arch image for amd64 and arm64.
-- Ships as the `--profile testing` service of genieacs-container's Compose stack.
+- Runs upstream `genieacs-sim` against any ACS URL, defaulting to `http://genieacs:7547/`.
+- Configures device count, start delay, serial offset, and data model through environment variables or direct CLI flags.
+- Includes built-in TR-098 (`tr098`) and TR-181 (`tr181`) sample data models, plus support for mounted CSV or JSON files.
+- Runs as a non-root user (`node`, UID 1000) under `tini` for fast `SIGTERM` shutdowns.
+- Multi-arch image for `linux/amd64` and `linux/arm64`.
+- Ships as the `--profile testing` service in [genieacs-container](https://github.com/GeiserX/genieacs-container) and includes a standalone [docker-compose.yml](docker-compose.yml).
 
 ## Quick start
 
-With the genieacs-container Compose stack, the simulator is one profile away:
+Run the full GenieACS stack with one simulated device using the included [docker-compose.yml](docker-compose.yml):
+
+```bash
+docker compose up -d
+```
+
+Or enable the simulator in [genieacs-container](https://github.com/GeiserX/genieacs-container):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/GeiserX/genieacs-container/main/docker-compose.yml
 docker compose --profile testing up -d
 ```
 
-Open http://localhost:3000 and the simulated device appears under Devices after its first inform. To run it against another ACS, and for the simulator's options, see [Getting started](https://github.com/GeiserX/genieacs-sim-container/blob/main/docs/getting-started.md).
+Open http://localhost:3000 to see device `000000` appear under Devices after its first inform.
+
+To simulate 5 TR-181 devices against an existing ACS:
+
+```bash
+docker run -d --name genieacs-sim \
+  -e ACS_URL=http://acs.example.com:7547/ \
+  -e SIM_PROCESSES=5 \
+  -e SIM_DATA_MODEL=tr181 \
+  drumsergio/genieacs-sim-container:1.1.0
+```
 
 ## Documentation
 
-- [Getting started](https://github.com/GeiserX/genieacs-sim-container/blob/main/docs/getting-started.md): with genieacs-container, or on its own against any ACS
-- [Usage](https://github.com/GeiserX/genieacs-sim-container/blob/main/docs/usage.md): the simulator's options, more devices, another data model
+- [Getting started](docs/getting-started.md): Compose stacks and standalone runs against any ACS.
+- [Usage](docs/usage.md): environment variables, CLI flags, built-in TR-098/TR-181 models, and custom data models.
+- [Changelog](CHANGELOG.md): release history.
+- [Tidy report](docs/tidy-report.md) and [User journeys](docs/user-journeys.md): audit and end-to-end verification records.
 
 ## Related projects
 
@@ -54,4 +73,4 @@ If you need somewhere to run the simulator next to a test ACS, these pair well w
 
 ## License
 
-[GPL-3.0-or-later](https://github.com/GeiserX/genieacs-sim-container/blob/main/LICENSE)
+[GPL-3.0-or-later](LICENSE)
