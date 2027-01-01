@@ -51,7 +51,7 @@ ENV ACS_URL=http://genieacs:7547/ \
     SIM_SERIAL=0 \
     SIM_DATA_MODEL=tr098
 
-USER node
+USER 1000:1000
 
 ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/docker-entrypoint.sh"]
 CMD []
